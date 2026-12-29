@@ -1,0 +1,7 @@
+{
+  "name": "harshith-portfolio",
+  "private": true,
+  "type": "module",
+  "description": "Harshith Korukonda's portfolio: a static page plus one Vercel function for the chat agent.",
+  "engines": { "node": ">=18" }
+}
