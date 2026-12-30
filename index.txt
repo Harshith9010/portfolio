@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Harshith Korukonda, GenAI Engineer and Forward Deployed Engineer: RAG, text-to-SQL and AI agents. Projects, experience, CV and an AI chat agent that answers about his work.">
+<title>Harshith Korukonda | GenAI and Forward Deployed Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#111318;--bg2:#171a21;--card:#1d212a;--ink:#eef1f6;--soft:#a3acbb;--line:#2b313d;--acc:#ff6a45;--sky:#7cc4ff;--mint:#8fe3c3;--glow:rgba(255,106,69,.35);--onacc:#fff}
+:root[data-theme=light]{color-scheme:light;--bg:#f7f8fb;--bg2:#eef0f5;--card:#ffffff;--ink:#12151b;--soft:#566072;--line:#dde1ea;--acc:#e94e27;--sky:#2b7fd0;--mint:#1f9c71;--glow:rgba(233,78,39,.22);--onacc:#fff}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]){color-scheme:light;--bg:#f7f8fb;--bg2:#eef0f5;--card:#ffffff;--ink:#12151b;--soft:#566072;--line:#dde1ea;--acc:#e94e27;--sky:#2b7fd0;--mint:#1f9c71;--glow:rgba(233,78,39,.22);--onacc:#fff}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.08;margin:0;font-weight:700}
+h1{font-size:clamp(36px,5.4vw,60px);letter-spacing:-.02em}
+h2{font-size:clamp(30px,3.8vw,44px);letter-spacing:-.01em}
+h3{font-size:21px}
+p{margin:0}
+a{color:inherit}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.band{padding-block:clamp(44px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.soft{color:var(--soft)}
+.lead{color:var(--soft);max-width:64ch;margin-top:12px;font-size:17px}
+.alt{background:var(--bg2)}
+.sh{margin-bottom:30px}
+.kick{font-family:Sora,sans-serif;font-weight:600;font-size:15px;color:var(--acc);margin-bottom:10px}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:14px;align-items:center;padding:12px max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;font-family:Sora,sans-serif;font-weight:700;margin-right:auto;white-space:nowrap}
+.logo i{width:12px;height:12px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 5px var(--glow)}
+.links{display:flex;gap:2px;overflow-x:auto}
+.links a{text-decoration:none;padding:8px 10px;border-radius:8px;font-size:14.5px;color:var(--soft);white-space:nowrap;flex:none}
+.links a:hover{color:var(--ink);background:var(--card)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);text-decoration:none;font-weight:600;white-space:nowrap}
+.btn.p{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:center;min-height:min(78vh,720px)}
+.status{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:13.5px}
+.status b{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px color-mix(in srgb,var(--mint) 25%,transparent)}
+.hero h1{margin-top:18px}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.tagline{margin-top:18px;font-size:18px;color:var(--soft);max-width:54ch}
+.typed{margin-top:18px;font-family:"JetBrains Mono",monospace;font-size:15px;min-height:24px}
+.typed span{color:var(--sky)}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.graph{position:relative;aspect-ratio:1/0.82;width:100%}
+.graph svg{width:100%;height:100%;display:block;overflow:visible}
+.gn rect{fill:var(--card);stroke:var(--line);stroke-width:1.2}
+.gn text{fill:var(--ink);font:500 13px Inter,sans-serif}
+.gn.me rect{fill:var(--acc);stroke:var(--acc)}
+.gn.me text{fill:var(--onacc);font:700 15px Sora,sans-serif}
+.gn:hover rect{stroke:var(--acc)}
+.ge{stroke:var(--line);stroke-width:1.3}
+.pk{fill:var(--acc)}
+.pk.s{fill:var(--sky)}
+.quote{margin-top:22px;border-left:3px solid var(--acc);padding-left:14px;font-family:Sora,sans-serif;font-size:17px}
+.quote small{display:block;font-family:Inter,sans-serif;font-size:13.5px;color:var(--soft);margin-top:4px}
+.hi{margin-top:22px;font-size:18px;color:var(--soft)}
+.hero h1{margin-top:4px}
+.role{margin-top:12px;font-family:Sora,sans-serif;font-weight:600;font-size:clamp(18px,2vw,22px);color:var(--acc)}
+.cando{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.cando ul{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:14px}
+.cando li{border-left:3px solid var(--acc);padding-left:12px}
+.cando b{display:block;font-family:Sora,sans-serif}
+.cando span{color:var(--soft);font-size:15px}
+.job{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.job ul{margin:14px 0 0;padding-left:20px;color:var(--soft)}
+.job li{margin-bottom:6px}
+.jh{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:start}
+.when{font-size:14px;border:1px solid var(--line);border-radius:999px;padding:4px 12px;white-space:nowrap}
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.gpa{margin-top:14px;font-size:15px;color:var(--soft)}
+.gpa b{font-family:Sora,sans-serif;font-size:30px;color:var(--acc)}
+
+/* project graph */
+.pgraph{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:20px;margin-bottom:22px;overflow:hidden;background-image:radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--soft) 18%,transparent) 1px,transparent 0);background-size:24px 24px}
+.pgraph svg{display:block;width:100%;height:auto}
+.pe{stroke:var(--line);stroke-width:1.6;fill:none;transition:stroke .2s,opacity .2s}
+.pe.on{stroke:var(--acc);stroke-width:2.4}
+.pgraph.dim .pe:not(.on){opacity:.25}
+.pn{cursor:pointer}
+.pn rect{fill:var(--card);stroke:var(--line);stroke-width:1.4;transition:stroke .2s,fill .2s}
+.pn.p rect{stroke:color-mix(in srgb,var(--acc) 55%,var(--line));stroke-width:1.8}
+.pn.on rect,.pn:focus-visible rect{stroke:var(--acc);fill:color-mix(in srgb,var(--acc) 14%,var(--card))}
+.pn.sel rect{fill:var(--acc);stroke:var(--acc)}
+.pn.sel text{fill:var(--onacc)}
+.pn text{fill:var(--ink);font:600 14px Sora,sans-serif;pointer-events:none}
+.pn.t text{font:500 13px Inter,sans-serif}
+.pn.x rect{stroke-dasharray:5 4}
+.pgraph.dim .pn:not(.on):not(.sel){opacity:.45}
+.tip{position:absolute;max-width:290px;background:var(--card);border:1px solid var(--acc);border-radius:12px;padding:10px 12px;font-size:14px;pointer-events:none;opacity:0;transform:translateY(6px);transition:opacity .15s,transform .15s;box-shadow:0 12px 30px -12px var(--glow);z-index:3}
+.tip.show{opacity:1;transform:none}
+.tip b{display:block;font-family:Sora,sans-serif;margin-bottom:2px}
+.tip span{color:var(--soft)}
+.tip em{display:block;font-style:normal;color:var(--acc);font-size:12.5px;margin-top:6px}
+.pgrid{grid-template-columns:minmax(0,1fr)!important}
+/* lively layer */
+header.band{position:relative;background-image:radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--soft) 22%,transparent) 1px,transparent 0);background-size:26px 26px}
+.graph::before{content:"";position:absolute;inset:8% 6%;background:radial-gradient(closest-side,var(--glow),transparent);filter:blur(30px);z-index:-1}
+.hero h1{background:linear-gradient(90deg,var(--ink) 55%,var(--acc));-webkit-background-clip:text;background-clip:text;color:transparent}
+.kick{display:flex;align-items:center;gap:10px}
+.kick::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px var(--glow);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 9px transparent}}
+.spot{background:radial-gradient(420px circle at var(--mx,50%) var(--my,-40%),color-mix(in srgb,var(--acc) 11%,transparent),transparent 60%),var(--card);transition:border-color .25s,transform .25s}
+.spot:hover{border-color:color-mix(in srgb,var(--acc) 55%,var(--line));transform:translateY(-2px)}
+.ticker{overflow:hidden;border-block:1px solid var(--line);background:var(--bg2);padding:14px 0}
+.ticker div{display:flex;gap:40px;width:max-content;animation:slide 38s linear infinite}
+.ticker span{font-family:Sora,sans-serif;font-weight:600;font-size:17px;color:var(--soft);white-space:nowrap;display:flex;align-items:center;gap:40px}
+.ticker span::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--acc)}
+@keyframes slide{to{transform:translateX(-50%)}}
+.tline{position:relative;padding-left:34px}
+.tline::before{content:"";position:absolute;left:9px;top:10px;bottom:10px;width:2px;background:linear-gradient(var(--acc),var(--line))}
+.tline .job{position:relative}
+.tline .job::before{content:"";position:absolute;left:-31px;top:26px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--acc)}
+/* contact */
+footer{border-top:0;background:radial-gradient(900px 400px at 85% 0%,var(--glow),transparent 70%),var(--bg2)}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:8px}
+.handshake{margin-top:22px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-family:"JetBrains Mono",monospace;font-size:13.5px;min-height:126px}
+.handshake p{margin:0 0 4px;color:var(--soft)}
+.handshake p b{color:var(--mint);font-weight:500}
+.acard{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.acard .bar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:13.5px;color:var(--soft)}
+.acard .bar i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.acard .bar i:first-child{background:var(--acc)}
+.acard pre{margin:0;padding:16px;font-family:"JetBrains Mono",monospace;font-size:13.5px;line-height:1.7;overflow-x:auto}
+.jk{color:var(--sky)}.js{color:var(--mint)}.jp{color:var(--soft)}
+.ctiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}
+.ctiles a{display:flex;flex-direction:column;gap:6px;padding:18px;border:1px solid var(--line);border-radius:16px;text-decoration:none}
+.ctiles svg{width:26px;height:26px;stroke:var(--acc);fill:none;stroke-width:1.8}
+.ctiles small{color:var(--soft);overflow-wrap:anywhere}
+.ctiles.live a{border-color:color-mix(in srgb,var(--acc) 60%,var(--line));box-shadow:0 0 0 3px var(--glow)}
+@media(max-width:900px){.cgrid{grid-template-columns:minmax(0,1fr)}.ctiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.ticker div,.kick::before{animation:none}}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.about p+p{margin-top:14px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.stat strong{display:block;font-family:Sora,sans-serif;font-size:32px;line-height:1;color:var(--acc)}
+.stat span{font-size:14.5px;color:var(--soft)}
+/* stack */
+.stack{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}
+.layer{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.layer h3{font-size:17px;display:flex;align-items:center;gap:10px}
+.layer h3 i{width:10px;height:10px;border-radius:3px;background:var(--c,var(--acc))}
+.layer p{font-size:14px;color:var(--soft);margin:6px 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13.5px;border:1px solid var(--line);border-radius:999px;padding:3px 11px;background:var(--bg)}
+/* projects */
+.pgrid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:20px;align-items:start}
+.plist{display:flex;flex-direction:column;gap:10px}
+.pbtn{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:3px}
+.pbtn b{font-family:Sora,sans-serif;font-size:16.5px}
+.pbtn small{color:var(--soft);font-size:13.5px}
+.pbtn[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 3px var(--glow)}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(14px,2vw,24px)}
+.stage-h{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:start}
+.stage-h p{color:var(--soft);margin-top:6px;max-width:60ch}
+.tagrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tagrow span{font-size:12.5px;border-radius:6px;padding:2px 8px;background:var(--bg2);color:var(--soft)}
+.flow{margin-top:14px;background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow-x:auto}
+.flow svg{display:block;width:100%;min-width:620px;height:auto}
+.fn rect{fill:var(--card);stroke:var(--line);stroke-width:1.2;transition:stroke .3s,fill .3s}
+.fn text{fill:var(--ink);font:500 12.5px Inter,sans-serif;pointer-events:none}
+.fn text.k{fill:var(--soft);font:400 10.5px "JetBrains Mono",monospace}
+.fn{cursor:pointer}
+.fn.on rect{stroke:var(--acc);stroke-width:2;fill:color-mix(in srgb,var(--acc) 14%,var(--card))}
+.fn.sel rect{stroke:var(--sky);stroke-width:2}
+.fe{fill:none;stroke:var(--line);stroke-width:1.4;transition:stroke .3s}
+.fe.on{stroke:var(--acc);stroke-width:2}
+.fe.d{stroke-dasharray:5 5}
+.fl{fill:var(--soft);font:400 11px Inter,sans-serif}
+.explain{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;margin-top:14px}
+.explain .box{border-left:3px solid var(--acc);padding:6px 0 6px 14px;min-height:62px}
+.explain .box b{display:block;font-family:Sora,sans-serif}
+.explain .box span{color:var(--soft);font-size:15px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;font-size:13px;color:var(--soft)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.how{margin:16px 0 0;padding-left:20px;color:var(--soft);font-size:15px}
+.how li{margin-bottom:4px}
+.result{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px}
+.result div{background:var(--bg2);border-radius:10px;padding:8px 12px;font-size:14px}
+.result b{color:var(--acc);font-family:Sora,sans-serif;margin-right:6px}
+/* protocols */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.tabs button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 16px;min-height:44px;font-weight:500}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.proto{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;align-items:start}
+.proto .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.proto h3{font-size:24px}
+.proto .one{color:var(--acc);font-weight:600;margin-top:8px}
+.proto ul{padding-left:18px;margin:12px 0 0;color:var(--soft)}
+.proto li{margin-bottom:6px}
+.proto .analogy{margin-top:14px;background:var(--bg2);border-radius:10px;padding:10px 12px;font-size:14.5px}
+/* chat */
+.chatwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px;align-items:start}
+.chat{background:var(--card);border:1px solid var(--line);border-radius:18px;display:flex;flex-direction:column;height:500px}
+.chat-h{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.chat-h i{width:30px;height:30px;border-radius:50%;background:var(--acc);display:grid;place-items:center;color:var(--onacc);font-style:normal;font-weight:700;font-family:Sora,sans-serif;font-size:14px}
+.chat-h small{display:block;color:var(--soft);font-size:12.5px}
+.msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.m{padding:10px 13px;border-radius:14px;font-size:15px;max-width:88%}
+.m.u{align-self:flex-end;background:var(--acc);color:var(--onacc);border-bottom-right-radius:4px}
+.m.b{background:var(--bg2);border-bottom-left-radius:4px}
+.m.t{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--soft);background:none;padding:0 4px}
+.qs{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px}
+.qs button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 11px;font-size:13.5px;min-height:36px}
+.qs button:hover{border-color:var(--acc)}
+.cin{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.cin input{flex:1;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
+.cin button{background:var(--acc);color:var(--onacc);border:0;border-radius:10px;padding:0 16px;min-height:44px;font-weight:600}
+/* contact */
+footer{border-top:1px solid var(--line)}
+.contact{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:30px;align-items:end}
+.clinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.clinks a{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-decoration:none}
+.clinks a:hover{border-color:var(--acc)}
+.clinks small{color:var(--soft)}
+.fine{margin-top:30px;font-size:13.5px;color:var(--soft)}
+@media(max-width:900px){.hero,.about,.pgrid,.proto,.chatwrap,.contact{grid-template-columns:minmax(0,1fr)}.links{display:none}.hero{min-height:0}.plist{flex-direction:row;overflow-x:auto}.pbtn{flex:none;width:240px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <span class="logo"><i></i>Harshith Korukonda</span>
+  <div class="links"><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#stack">Skills</a><a href="#education">Education</a><a href="#ask">Ask my agent</a></div>
+  <a class="btn p" href="#contact">Contact</a>
+</div></nav>
+
+<header class="band"><div class="wrap hero">
+  <div>
+    <span class="status"><b></b>Open to GenAI Engineer and Forward Deployed Engineer roles</span>
+    <p class="hi">Hi, I'm</p>
+    <h1>Harshith Korukonda</h1>
+    <p class="role">GenAI Engineer · Forward Deployed Engineer · RAG and agents</p>
+    <p class="tagline">I build retrieval pipelines, text-to-SQL engines and agent workflows, and I work with clients to take them from first requirement to production.</p>
+    <div class="typed mono" aria-live="off">&gt; <span id="typed"></span></div>
+    <div class="cta"><a class="btn p" href="#projects">Explore my projects</a><a class="btn" href="assets/Harshith_Korukonda_CV.pdf" target="_blank" rel="noopener">View resume</a><a class="btn" href="https://github.com/Harshith9010" target="_blank" rel="noopener">GitHub</a></div>
+  </div>
+  <div class="graph"><svg id="hero" viewBox="0 0 600 490" role="img" aria-label="Harshith's skills drawn as a network of connected agent nodes"></svg></div>
+</div></header>
+<div class="ticker" aria-label="Technologies I work with"><div id="tick"></div></div>
+
+<section class="band alt" id="about"><div class="wrap about">
+  <div>
+    <p class="kick">About me</p>
+    <h2>I like turning hard AI problems into systems people can trust.</h2>
+    <p class="lead" style="margin-top:18px">I'm a GenAI engineer from India who enjoys the part of AI that has to be right: finding the correct context, grounding every answer, and knowing when a system should stop and hand over to a person.</p>
+    <p class="lead">I think in pipelines. Before I write code I design the flow, decide what the model should do and what plain code should do, and plan how I'll measure it. That habit shows in everything I build, from retrieval systems to multi-agent workflows.</p>
+    <p class="lead">I also like the people side of the work. I sit with clients, turn what they need into a working system, test it on their real questions and stay with it through launch. That mix of building and client work is why I'm drawn to both GenAI engineering and forward-deployed roles.</p>
+    <p class="lead">Lately I'm deep into agent protocols like MCP and A2A, and how agents can work together safely in real products.</p>
+  </div>
+  <div class="cando spot">
+    <h3>What I can do</h3>
+    <ul>
+      <li><b>Build RAG that holds up</b><span>Chunking, hybrid search, reranking and grounded answers with citations.</span></li>
+      <li><b>Turn questions into queries</b><span>Text-to-SQL and text-to-Pandas over real schemas, with schema-aware retrieval.</span></li>
+      <li><b>Design agent workflows</b><span>LangGraph and Microsoft Agent Framework pipelines with tools, MCP and human review.</span></li>
+      <li><b>Measure LLM systems</b><span>Test sets, multi-turn checks and honest numbers before anything ships.</span></li>
+      <li><b>Ship the backend</b><span>Python and FastAPI services with secure, keyless cloud access.</span></li>
+      <li><b>Work with clients</b><span>Turn requirements into a working system, test it on real questions and see it through to go-live.</span></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band" id="experience"><div class="wrap">
+  <div class="sh"><p class="kick">Experience</p><h2>Where I've worked</h2></div>
+  <div class="tline"><div class="job spot">
+    <div class="jh"><div><h3>Associate AI Platform Engineer</h3><p class="soft">iNextLabs · Chennai, India</p></div><span class="when">Jan 2026 to present</span></div>
+    <p class="lead" style="margin-top:12px">I build GenAI products that help businesses get answers from their own data, and I work directly with clients to take those products into production.</p>
+    <ul>
+      <li>Develop an enterprise GenAI product that lets business teams ask questions in plain language and get answers from their company's own data.</li>
+      <li>Work directly with clients on their requirements, alongside development, from first discussions through to launch.</li>
+      <li>Build retrieval and agent features, including schema-aware RAG, text-to-SQL and agents on Microsoft Agent Framework.</li>
+      <li>Ship Python and FastAPI services on Azure OpenAI with secure, keyless access.</li>
+      <li>Test text-to-SQL answers and multi-turn conversations on real business questions before each release goes live.</li>
+      <li>Built an early RAG prototype and an Excel question-and-answer portal that guided how the main product was built.</li>
+    </ul>
+    <div class="chips" style="margin-top:14px"><span>Python</span><span>FastAPI</span><span>Azure OpenAI</span><span>Azure AI Search</span><span>Microsoft Agent Framework</span><span>SQL</span></div>
+  </div></div>
+</div></section>
+
+<section class="band alt" id="projects"><div class="wrap">
+  <div class="sh"><p class="kick">Projects</p><h2>My work, as a graph</h2><p class="lead">Projects sit on top and the technology they use sits below. Hover any node for a short note, and click a project to watch how it works.</p></div>
+  <div class="pgraph" id="pgw"><svg id="pg" viewBox="0 0 1000 400" role="img" aria-label="Graph of Harshith's projects linked to the technologies they use"></svg><div class="tip" id="tip" role="status"></div></div>
+  <div class="pgrid">
+    <div class="stage">
+      <div class="stage-h"><div><h3 id="pt"></h3><p id="pd"></p><div class="tagrow" id="ptags"></div></div><button class="btn p" id="play">Play flow</button></div>
+      <div class="flow" id="flow"></div>
+      <div class="legend"><span><i style="background:var(--acc)"></i>AI model</span><span><i style="background:var(--sky)"></i>Retrieval</span><span><i style="background:var(--mint)"></i>Plain code</span><span><i style="background:var(--soft)"></i>Data or person</span></div>
+      <div class="explain"><div class="box" id="ex"><b>Tap a step</b><span>Each box explains what that part of the system does.</span></div></div>
+      <ol class="how" id="how"></ol>
+      <div class="result" id="pres"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="stack"><div class="wrap">
+  <div class="sh"><p class="kick">Skills</p><h2>Skills and tech stack</h2><p class="lead">From the model at the top to the cloud underneath, each layer is something I've used in a shipped feature or a working build.</p></div>
+  <div class="stack" id="layers"></div>
+</div></section>
+<section class="band alt" id="education"><div class="wrap">
+  <div class="sh"><p class="kick">Education</p><h2>Education and credentials</h2></div>
+  <div class="edu">
+    <div class="job spot"><div class="jh"><div><h3>B.Tech, Computer Science and Engineering</h3><p class="soft">SRM Institute of Science and Technology</p></div><span class="when">Graduated 2026</span></div><p class="gpa">CGPA <b>9.32</b> / 10</p></div>
+    <div class="job spot"><h3>Publication</h3><p class="soft" style="margin-top:6px">Real-time detection of cyber threats in encrypted cloud traffic using CNN-LSTM networks. Published in IJSAT.</p></div>
+    <div class="job spot"><h3>Certifications</h3><div class="chips" style="margin-top:10px"><span>Google Cloud (NPTEL)</span><span>AWS Foundations</span><span>MongoDB Certified Administrator</span><span>SQL (HackerRank)</span><span>Cisco Networking Basics</span></div></div>
+  </div>
+</div></section>
+
+<section class="band" id="ask"><div class="wrap chatwrap">
+  <div>
+    <p class="kick">Ask my agent</p>
+    <h2>Questions about me? Ask the agent.</h2>
+    <p class="lead">It answers about my work, my skills and working together, from my own profile. If it doesn't know, it says so and points you to me.</p>
+    <p class="lead" style="font-size:14px">Answers come from an AI model that reads only my profile. It can still make mistakes, so check anything important with me.</p>
+  </div>
+  <div class="chat">
+    <div class="chat-h"><i>H</i><div><b>Harshith's agent</b><small>Answers from my profile and projects</small></div></div>
+    <div class="msgs" id="msgs" aria-live="polite"></div>
+    <div class="qs" id="qs"></div>
+    <form class="cin" id="cf"><label for="ci" style="position:absolute;left:-9999px">Message</label><input id="ci" autocomplete="off" placeholder="Ask about projects, skills or joining"><button type="submit">Send</button></form>
+  </div>
+</div></section>
+
+<footer class="band" id="contact"><div class="wrap">
+  <p class="kick">Contact</p>
+  <div class="cgrid">
+    <div>
+      <h2>Let's connect, agent to agent.</h2>
+      <p class="lead">Every agent publishes a card so others know what it can do. This is mine. Press connect to start a handshake, then pick the channel that suits you.</p>
+      <button class="btn p" id="hs" style="margin-top:20px">Connect with Harshith</button>
+      <div class="handshake" id="hlog" aria-live="polite"><p>&gt; waiting for a connection...</p></div>
+    </div>
+    <div class="acard spot"><div class="bar"><i></i><i></i><i></i><span>agent-card.json</span></div><pre id="card"></pre></div>
+  </div>
+  <div class="ctiles" id="ctiles">
+    <a class="spot" href="mailto:harshithkorukonda@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><b>Email</b><small>harshithkorukonda@gmail.com</small></a>
+    <a class="spot" href="tel:+917075584233"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg><b>Phone</b><small>+91 70755 84233</small></a>
+    <a class="spot" href="https://www.linkedin.com/in/harshith-korukonda-204288250/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v6M8 7v.01M12 16v-4a2 2 0 014 0v4M12 10v6"/></svg><b>LinkedIn</b><small>harshith-korukonda</small></a>
+    <a class="spot" href="https://github.com/Harshith9010" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5c0-1 .1-1.5-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 00-1.3-3.2 4.2 4.2 0 00-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 00-6 0C6.8 2.8 5.8 3.1 5.8 3.1a4.2 4.2 0 00-.1 3.2A4.6 4.6 0 004.4 9.5c0 4.6 2.7 5.7 5.5 6-.6.5-.6 1.1-.5 2V21"/></svg><b>GitHub</b><small>Harshith9010</small></a>
+    <a class="spot" href="assets/Harshith_Korukonda_CV.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M12 12v6M9 15l3 3 3-3"/></svg><b>Resume</b><small>Open the PDF</small></a>
+  </div>
+  <p class="fine">Built by Harshith Korukonda with a small RAG chat agent on Vercel.</p>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NS='http://www.w3.org/2000/svg';
+
+/* typed line */
+const lines=['retrieving context from enterprise schemas...','drafting SQL grounded on 3 tables...','citing policy clause 4.2...','handing off to a human reviewer...','agent ready. ask me anything.'];
+let li=0,ci=0;
+function type(){const t=$('typed');if(reduce){t.textContent=lines.at(-1);return;}
+  const s=lines[li];t.textContent=s.slice(0,++ci);
+  if(ci<s.length)setTimeout(type,38);else setTimeout(()=>{ci=0;li=(li+1)%lines.length;type();},1500);}
+type();
+
+/* hero graph */
+const HN=[{id:'me',x:300,y:245,t:'Harshith',me:1},{id:'rag',x:120,y:95,t:'RAG'},{id:'sql',x:470,y:80,t:'Text-to-SQL'},{id:'agents',x:530,y:250,t:'Multi-agent'},{id:'mcp',x:450,y:420,t:'MCP · A2A'},{id:'azure',x:160,y:420,t:'Azure OpenAI'},{id:'eval',x:70,y:255,t:'Evaluation'},{id:'api',x:300,y:40,t:'FastAPI'},{id:'hitl',x:300,y:455,t:'Human review'}];
+const HE=[['me','rag'],['me','sql'],['me','agents'],['me','mcp'],['me','azure'],['me','eval'],['me','api'],['me','hitl'],['rag','sql'],['sql','api'],['agents','mcp'],['rag','eval'],['azure','hitl'],['agents','hitl']];
+const hp=Object.fromEntries(HN.map(n=>[n.id,n]));
+const hs=$('hero');
+hs.innerHTML=HE.map(([a,b])=>`<line class="ge" x1="${hp[a].x}" y1="${hp[a].y}" x2="${hp[b].x}" y2="${hp[b].y}"/>`).join('')+
+ HN.map(n=>{const w=n.me?128:n.t.length*7.6+28,h=n.me?50:36;return `<g class="gn${n.me?' me':''}"><rect x="${n.x-w/2}" y="${n.y-h/2}" width="${w}" height="${h}" rx="${h/2}"/><text x="${n.x}" y="${n.y+5}" text-anchor="middle">${esc(n.t)}</text></g>`}).join('');
+if(!reduce){
+  const pk=HE.map((e,i)=>{const c=document.createElementNS(NS,'circle');c.setAttribute('r',4);c.setAttribute('class','pk'+(i%3?'':' s'));hs.insertBefore(c,hs.querySelector('.gn'));return {e,c,o:Math.random(),sp:.0025+Math.random()*.003};});
+  const tick=()=>{for(const p of pk){p.o=(p.o+p.sp)%1;const a=hp[p.e[0]],b=hp[p.e[1]];p.c.setAttribute('cx',a.x+(b.x-a.x)*p.o);p.c.setAttribute('cy',a.y+(b.y-a.y)*p.o);}requestAnimationFrame(tick);};
+  tick();
+}
+
+/* stack */
+const L=[
+ {n:'Models and prompting',c:'var(--acc)',d:'Choosing, prompting and testing the model for each job.',s:['Azure OpenAI','OpenAI API','Open models via Ollama','Prompt engineering','Structured output']},
+ {n:'Retrieval and RAG',c:'var(--sky)',d:'Finding the right context before the model writes.',s:['Azure AI Search','Schema-aware RAG','Hybrid search','Reranking','MMR','pgvector','LlamaIndex']},
+ {n:'Agents and protocols',c:'var(--acc)',d:'Workflows that loop, branch, call tools and pause for people.',s:['LangGraph','LangChain','Microsoft Agent Framework','MCP','A2A','Foundry IQ']},
+ {n:'Data and analytics',c:'var(--mint)',d:'Turning questions into correct queries and tables.',s:['Text-to-SQL','Text-to-Pandas','SQL','Pandas','NumPy','scikit-learn']},
+ {n:'Backend and apps',c:'var(--mint)',d:'Services and screens that people actually use.',s:['Python','FastAPI','Async Python','REST APIs','C++']},
+ {n:'Reliability and safety',c:'var(--sky)',d:'Keeping LLM features safe, measurable and affordable in production.',s:['Token usage tracking','Cost monitoring','Guardrails','Input checks','Output and citation checks','Prompt-injection defence']},
+ {n:'Databases, cloud and tools',c:'var(--soft)',d:'Where it runs and how it ships.',s:['PostgreSQL','MySQL','MongoDB','Docker','Git and GitHub','Postman','Azure keyless auth','OAuth 2.0']}
+];
+$('layers').innerHTML=L.map(l=>`<div class="layer" style="--c:${l.c}"><h3><i></i>${esc(l.n)}</h3><p>${esc(l.d)}</p><div class="chips">${l.s.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>`).join('');
+
+/* flow renderer: nodes {id,x,y,t,k,kind,d}, edges [a,b,label?,dashed?], order [ids] */
+const COL={model:'var(--acc)',search:'var(--sky)',code:'var(--mint)',data:'var(--soft)'};
+const KW={model:'AI model',search:'retrieval',code:'code',data:'data / person'};
+function draw(el,F,onSel){
+  (el._tm||[]).forEach(clearTimeout);el._tm=[];
+  const W=1000,H=F.h||360,nw=150,nh=56;
+  const P=Object.fromEntries(F.n.map(n=>[n.id,n]));
+  const path=([a,b])=>{const A=P[a],B=P[b];
+    if(Math.abs(A.y-B.y)<5){const s=A.x<B.x?1:-1;return `M${A.x+s*nw/2} ${A.y}H${B.x-s*nw/2}`;}
+    if(Math.abs(A.x-B.x)<5){const s=A.y<B.y?1:-1;return `M${A.x} ${A.y+s*nh/2}V${B.y-s*nh/2}`;}
+    const sy=A.y<B.y?1:-1;return `M${A.x} ${A.y+sy*nh/2}V${(A.y+B.y)/2}H${B.x}V${B.y-sy*nh/2}`;};
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(F.label||'flow')}"><defs><marker id="ah-${el.id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" style="color:var(--soft)"/></marker></defs>`+
+   F.e.map((e,i)=>`<path class="fe${e[3]?' d':''}" data-e="${i}" d="${path(e)}" marker-end="url(#ah-${el.id})"/>`).join('')+
+   F.e.map(e=>{if(!e[2])return '';const A=P[e[0]],B=P[e[1]];return `<text class="fl" x="${(A.x+B.x)/2+(A.x===B.x?8:0)}" y="${(A.y+B.y)/2-(A.y===B.y?8:-4)}" text-anchor="${A.x===B.x?'start':'middle'}">${esc(e[2])}</text>`}).join('')+
+   F.n.map(n=>`<g class="fn" data-n="${n.id}" tabindex="0" role="button" aria-label="${esc(n.t)}"><rect x="${n.x-nw/2}" y="${n.y-nh/2}" width="${nw}" height="${nh}" rx="12"/><rect x="${n.x-nw/2}" y="${n.y-nh/2}" width="5" height="${nh}" rx="2" style="fill:${COL[n.k]};stroke:none"/><text x="${n.x+3}" y="${n.y-3}" text-anchor="middle">${esc(n.t)}</text><text class="k" x="${n.x+3}" y="${n.y+14}" text-anchor="middle">${esc(KW[n.k])}</text></g>`).join('')+'</svg>';
+  const pick=id=>{el.querySelectorAll('.fn').forEach(g=>g.classList.toggle('sel',g.dataset.n===id));onSel&&onSel(P[id]);};
+  el.onclick=e=>{const g=e.target.closest('.fn');if(g)pick(g.dataset.n);};
+  el.onkeydown=e=>{const g=e.target.closest('.fn');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(g.dataset.n);}};
+  const play=()=>{el._tm.forEach(clearTimeout);el._tm=[];el.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));
+    F.o.forEach((id,i)=>el._tm.push(setTimeout(()=>{
+      const g=el.querySelector(`.fn[data-n="${id}"]`);if(!g)return;g.classList.add('on');
+      const prev=F.o[i-1];if(prev){const k=F.e.findIndex(e=>e[0]===prev&&e[1]===id);const ed=k>=0&&el.querySelector(`.fe[data-e="${k}"]`);if(ed)ed.classList.add('on');}
+      onSel&&onSel(P[id]);},reduce?0:i*900)));};
+  return {play,pick};
+}
+
+/* projects */
+const PR=[
+ {id:'claim',t:'ClaimLens',s:'Agentic claim review assistant',d:'Reads a health insurance claim and its documents, checks it against the policy, and drafts a decision where every reason quotes its clause. A reviewer always makes the final call.',tags:['LangGraph','MCP','Hybrid search','Reranker','Open models','FastAPI','Docker'],
+  how:['Documents are read into a fixed schema, each fact saved with its quote.','Plain code checks dates, waiting periods and amounts.','Hybrid search finds the policy clause, and a reranker orders it.','The model drafts reasons; a checker confirms every quote is really in its clause.','The pipeline pauses for a reviewer to approve, edit or escalate.'],
+  res:[['571/578','facts read right'],['53/53','quotes verified'],['35/43','correct outcomes']],
+  F:{h:380,label:'ClaimLens flow',n:[
+   {id:'docs',x:100,y:80,t:'Claim documents',k:'data',d:'Claim form, discharge summary and itemised bill arrive as PDFs. All data in this project is synthetic.'},
+   {id:'read',x:300,y:80,t:'Read documents',k:'model',d:'A local model fills a fixed schema with each fact and the exact quote it came from. Bad output is retried.'},
+   {id:'rules',x:500,y:80,t:'Rule checks',k:'code',d:'Dates, waiting periods, money and limits are checked in plain code from a rules file. The model never does math.'},
+   {id:'search',x:700,y:80,t:'Policy search',k:'search',d:'Keyword plus meaning search over policy clauses finds the ones that apply.'},
+   {id:'rerank',x:900,y:80,t:'Rerank',k:'search',d:'A reranker puts the most relevant clauses first. The right clause landed in the top 3 every time in tests.'},
+   {id:'draft',x:900,y:230,t:'Draft decision',k:'model',d:'The model writes the draft. Every reason must cite a clause that was retrieved.'},
+   {id:'check',x:700,y:230,t:'Quote checker',k:'code',d:'Code confirms each quote really appears in its clause. A failed reason is dropped, or the claim is marked could not draft.'},
+   {id:'human',x:500,y:230,t:'Reviewer decides',k:'data',d:'The LangGraph pipeline pauses here. The reviewer approves, edits or escalates.'},
+   {id:'audit',x:300,y:230,t:'Audit log',k:'data',d:'Every action is written to an append-only log with who did it.'},
+   {id:'mcp',x:700,y:330,t:'MCP tools',k:'code',d:'Read-only MCP tools such as policy search and clause lookup. There is deliberately no approve tool.'}],
+   e:[['docs','read'],['read','rules'],['rules','search'],['search','rerank'],['rerank','draft'],['draft','check'],['check','human','pass'],['human','audit'],['mcp','check','',1]],
+   o:['docs','read','rules','search','rerank','draft','check','human','audit']}},
+ {id:'sql',t:'Enterprise text-to-SQL assistant',s:'Client go-live at iNextLabs',d:'Business users ask sales and CRM questions in plain English. The system finds the right tables, writes SQL, runs it and answers with text and a table.',tags:['Azure OpenAI','Azure AI Search','FastAPI','SQL','Prompt engineering'],
+  how:['Follow-up questions are rewritten into full questions.','Schema-aware retrieval picks only the tables and columns that matter.','The model writes SQL grounded on that schema.','The query runs and the answer is summarised for the user.','Before go-live I tested multi-turn and edge-case questions and fixed prompts and crashes.'],
+  res:[['Go-live','owned end to end'],['Multi-turn','structured testing before launch']],
+  F:{h:300,label:'Text-to-SQL flow',n:[
+   {id:'q',x:100,y:90,t:'User question',k:'data',d:'A business user types a question, such as top customers by revenue last quarter.'},
+   {id:'rw',x:300,y:90,t:'Rewrite',k:'model',d:'Follow-ups like "and last year?" are turned into complete questions.'},
+   {id:'sch',x:500,y:90,t:'Schema search',k:'search',d:'Azure AI Search returns only the relevant tables and columns, using metadata that describes each one.'},
+   {id:'gen',x:700,y:90,t:'Write SQL',k:'model',d:'Azure OpenAI writes SQL grounded on the retrieved schema and the client\'s business rules.'},
+   {id:'run',x:900,y:90,t:'Run query',k:'code',d:'The query runs against the database and returns rows.'},
+   {id:'ans',x:900,y:220,t:'Answer + table',k:'model',d:'The model writes a short answer; the app shows the table or chart.'},
+   {id:'meta',x:500,y:220,t:'Metadata index',k:'data',d:'Built by my LLM metadata pipeline: table and column descriptions, types and meaning.'}],
+   e:[['q','rw'],['rw','sch'],['sch','gen'],['gen','run'],['run','ans'],['meta','sch','feeds',1]],
+   o:['q','rw','sch','gen','run','ans']}},
+ {id:'ka',t:'Enterprise knowledge assistant',s:'Microsoft Agent Framework + Foundry IQ',d:'Employees ask questions and get answers only from company documents, with citations. One MAF agent calls a Foundry IQ knowledge base through its MCP endpoint.',tags:['Microsoft Agent Framework','Foundry IQ','MCP','Azure AI Search','FastAPI','MongoDB'],
+  how:['The web chat sends the question to the backend.','Middleware checks the input and limits tool calls.','The MAF agent calls the Foundry IQ knowledge base as an MCP tool.','Foundry IQ retrieves from the document index and the web source.','An output check confirms citations before the answer shows with source cards and a trace.'],
+  res:[['105','backend tests passing'],['1 agent','with middleware guardrails']],
+  F:{h:330,label:'Knowledge assistant flow',n:[
+   {id:'ui',x:100,y:90,t:'Chat UI',k:'data',d:'A web chat that shows the answer, source cards and a trace of each step.'},
+   {id:'mw',x:300,y:90,t:'Input check',k:'code',d:'MAF middleware checks the input and logs each step.'},
+   {id:'ag',x:500,y:90,t:'MAF agent',k:'model',d:'One Microsoft Agent Framework agent with instructions and a model from the Foundry catalog.'},
+   {id:'iq',x:700,y:90,t:'Foundry IQ',k:'search',d:'A knowledge base with agentic retrieval, reached through its MCP endpoint as a tool.'},
+   {id:'idx',x:900,y:40,t:'Document index',k:'search',d:'An Azure AI Search index, filtered by collection.'},
+   {id:'web',x:900,y:150,t:'Web source',k:'search',d:'A second knowledge source for public information.'},
+   {id:'oc',x:500,y:250,t:'Citation check',k:'code',d:'Output middleware checks the answer and its citations before it is shown.'},
+   {id:'out',x:300,y:250,t:'Answer + sources',k:'data',d:'The answer appears with source cards and a step trace.'}],
+   e:[['ui','mw'],['mw','ag'],['ag','iq','MCP'],['iq','idx'],['iq','web'],['ag','oc'],['oc','out']],
+   o:['ui','mw','ag','iq','idx','web','oc','out']}},
+ {id:'meta',t:'LLM metadata pipeline',s:'Schema understanding in seconds',d:'Reads Excel, CSV or a SQL database and writes descriptions, types and business meaning for every table and column, then indexes them for schema-aware RAG.',tags:['Python','Azure OpenAI','Azure AI Search','Pandas'],
+  how:['Connect to a file or database.','Profile columns, types and sample values in code.','The model writes descriptions and business meaning.','The metadata is indexed in Azure AI Search for retrieval.'],
+  res:[['20–50 s','per schema'],['up to 2 min','for large schemas']],
+  F:{h:200,label:'Metadata pipeline flow',n:[
+   {id:'src',x:100,y:100,t:'Excel, CSV or SQL',k:'data',d:'Spreadsheets or a live database.'},
+   {id:'prof',x:366,y:100,t:'Profile',k:'code',d:'Columns, types and sample values are gathered in code.'},
+   {id:'desc',x:633,y:100,t:'Describe',k:'model',d:'The model infers what each table and column means for the business.'},
+   {id:'ix',x:900,y:100,t:'Index',k:'search',d:'Descriptions go into Azure AI Search so retrieval can ground SQL generation.'}],
+   e:[['src','prof'],['prof','desc'],['desc','ix']],o:['src','prof','desc','ix']}},
+ {id:'fin',t:'Financial document RAG',s:'Multi-stage retrieval',d:'Answers questions over long financial reports. Vector search finds candidates, MMR removes near-duplicates and a reranker picks the best context.',tags:['LangChain','LlamaIndex','OpenAI API','Vector search'],
+  how:['Reports are split into chunks and embedded.','A question retrieves the closest chunks.','MMR keeps varied chunks instead of repeats.','A reranker picks the most precise ones.','The model answers from those chunks and shows them.'],
+  res:[['3 stages','search, MMR, rerank']],
+  F:{h:320,label:'RAG flow',n:[
+   {id:'pdf',x:100,y:80,t:'Financial reports',k:'data',d:'Long annual and quarterly reports.'},
+   {id:'ch',x:300,y:80,t:'Chunk + embed',k:'code',d:'Text is split into chunks and turned into vectors.'},
+   {id:'vs',x:500,y:80,t:'Vector store',k:'search',d:'Stores every chunk\'s vector for fast similarity search.'},
+   {id:'qq',x:100,y:240,t:'Question',k:'data',d:'A non-technical user asks something like how operating margin changed.'},
+   {id:'ret',x:500,y:240,t:'Retrieve top k',k:'search',d:'The closest chunks by meaning come back.'},
+   {id:'mmr',x:700,y:240,t:'MMR',k:'code',d:'Maximal Marginal Relevance drops near-duplicate chunks so the context stays varied.'},
+   {id:'rr',x:900,y:240,t:'Rerank',k:'search',d:'A reranker orders chunks by how well they answer the question.'},
+   {id:'llm',x:900,y:80,t:'Answer',k:'model',d:'The model answers only from the selected chunks, which are shown with the answer.'}],
+   e:[['pdf','ch'],['ch','vs'],['qq','ret'],['vs','ret'],['ret','mmr'],['mmr','rr'],['rr','llm']],
+   o:['pdf','ch','vs','qq','ret','mmr','rr','llm']}}
+];
+let cur=null;
+const setEx=n=>{$('ex').innerHTML=`<b>${esc(n.t)}</b><span>${esc(n.d)}</span>`;};
+function openP(id){const p=PR.find(x=>x.id===id);
+  document.querySelectorAll('#pg .pn.p').forEach(g=>g.classList.toggle('sel',g.dataset.id===id));
+  $('pt').textContent=p.t;$('pd').textContent=p.d;
+  $('ptags').innerHTML=p.tags.map(x=>`<span>${esc(x)}</span>`).join('');
+  $('how').innerHTML=p.how.map(x=>`<li>${esc(x)}</li>`).join('');
+  $('pres').innerHTML=p.res.map(([a,b])=>`<div><b>${esc(a)}</b>${esc(b)}</div>`).join('');
+  $('ex').innerHTML='<b>Press Play flow</b><span>Or tap any step to read what it does.</span>';
+  cur=draw($('flow'),p.F,setEx);}
+$('play').addEventListener('click',()=>cur&&cur.play());
+openP('claim');
+
+/* project graph */
+const TN=[
+ {id:'rag',t:'RAG',d:'Hybrid search, reranking and citations so answers come from real documents.'},
+ {id:'sql',t:'Text-to-SQL',d:'Business questions turned into SQL, grounded on the retrieved schema.'},
+ {id:'lg',t:'LangGraph',d:'Stateful agent graphs with retries and a pause for human review.'},
+ {id:'mcp',t:'MCP',d:'The standard way for agents to call tools. Used for read-only policy tools and to reach Foundry IQ.'},
+ {id:'maf',t:'MAF',d:'Microsoft Agent Framework: agents, middleware guardrails and workflows in Python.'},
+ {id:'iq',t:'Foundry IQ',d:'Azure knowledge bases with agentic retrieval, reached as an MCP tool.'},
+ {id:'aoai',t:'Azure OpenAI',d:'Model hosting in a multi-model setup with keyless access.'},
+ {id:'a2a',t:'A2A',d:'Agent2Agent protocol, for agents that hand tasks to other agents.',x:1}
+];
+const PL={claim:['rag','lg','mcp'],sql:['sql','rag','aoai'],ka:['maf','iq','mcp','aoai'],meta:['aoai','rag'],fin:['rag']};
+const ONE={claim:'Agentic claim review: cited decisions, with a person making the final call.',sql:'Plain-English questions answered from company databases.',ka:'Answers from company documents only, with citations.',meta:'Describes every table and column so AI can query data correctly.',fin:'Three-stage retrieval over long financial reports.'};
+const pgx=i=>110+i*195, tgx=i=>70+i*123;
+const SHORT={claim:'ClaimLens',sql:'Text-to-SQL',ka:'Knowledge assistant',meta:'Metadata pipeline',fin:'Financial RAG'};
+const PN=PR.map((p,i)=>({id:p.id,t:SHORT[p.id]||p.t,x:pgx(i),y:80,k:'p'}));
+const TNN=TN.map((n,i)=>({...n,x:tgx(i),y:310,k:'t'}));
+const pos=Object.fromEntries([...PN,...TNN].map(n=>[n.id,n]));
+const EDG=Object.entries(PL).flatMap(([p,ts])=>ts.map(t=>[p,t]));
+const pg=$('pg');
+pg.innerHTML=EDG.map(([a,b])=>{const A=pos[a],B=pos[b];return `<path class="pe" data-a="${a}" data-b="${b}" d="M${A.x} ${A.y+24}C${A.x} ${(A.y+B.y)/2},${B.x} ${(A.y+B.y)/2},${B.x} ${B.y-20}"/>`}).join('')+
+ [...PN,...TNN].map(n=>{const w=n.k==='p'?Math.max(130,n.t.length*8.2+28):Math.max(96,n.t.length*8+26),h=n.k==='p'?48:40;return `<g class="pn ${n.k}${TN.find(t=>t.id===n.id&&t.x)?' x':''}" data-id="${n.id}" tabindex="0" role="button" aria-label="${esc(n.t)}"><rect x="${n.x-w/2}" y="${n.y-h/2}" width="${w}" height="${h}" rx="${h/2}"/><text x="${n.x}" y="${n.y+5}" text-anchor="middle">${esc(n.t)}</text></g>`}).join('');
+const wrapEl=$('pgw'),tip=$('tip');
+function showTip(id){const n=pos[id];let h;
+  if(n.k==='p'){const ts=PL[id].map(t=>pos[t].t).join(', ');h=`<b>${esc(PR.find(p=>p.id===id).t)}</b><span>${esc(ONE[id])}</span><em>${esc(ts)} · click to see how it works</em>`;}
+  else{const used=Object.entries(PL).filter(([,ts])=>ts.includes(id)).map(([p])=>PR.find(x=>x.id===p).t);h=`<b>${esc(n.t)}</b><span>${esc(n.d)}</span><em>${used.length?'Used in: '+esc(used.join(', ')):'Exploring next'}</em>`;}
+  tip.innerHTML=h;const sc=pg.clientWidth/1000,W=wrapEl.clientWidth;
+  let lx=n.x*sc-140;lx=Math.max(8,Math.min(lx,W-298));
+  const ly=n.k==='p'?(n.y+34)*sc:(n.y-30)*sc-tip.offsetHeight;
+  tip.style.left=lx+'px';tip.style.top=Math.max(8,ly)+'px';tip.classList.add('show');
+  wrapEl.classList.add('dim');
+  pg.querySelectorAll('.pe').forEach(e=>e.classList.toggle('on',e.dataset.a===id||e.dataset.b===id));
+  const rel=new Set([id,...EDG.filter(([a,b])=>a===id||b===id).flat()]);
+  pg.querySelectorAll('.pn').forEach(g=>g.classList.toggle('on',rel.has(g.dataset.id)));}
+function hideTip(){tip.classList.remove('show');wrapEl.classList.remove('dim');pg.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));}
+pg.addEventListener('pointerover',e=>{const g=e.target.closest('.pn');if(g)showTip(g.dataset.id);});
+pg.addEventListener('pointerleave',hideTip);
+pg.addEventListener('focusin',e=>{const g=e.target.closest('.pn');if(g)showTip(g.dataset.id);});
+pg.addEventListener('focusout',hideTip);
+const pick=id=>{if(pos[id].k!=='p')return;openP(id);cur.play();document.querySelector('.stage').scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'});};
+pg.addEventListener('click',e=>{const g=e.target.closest('.pn');if(g){showTip(g.dataset.id);pick(g.dataset.id);}});
+pg.addEventListener('keydown',e=>{const g=e.target.closest('.pn');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(g.dataset.id);}});
+document.querySelectorAll('#pg .pn.p').forEach(g=>g.classList.toggle('sel',g.dataset.id==='claim'));
+
+/* chat */
+const QA=[
+ {k:['who','about','yourself','introduce','background'],q:'Who is Harshith?',a:'Harshith is a GenAI and forward-deployed engineer who builds RAG pipelines, text-to-SQL engines and agent workflows, and works with clients to take them live. He works as an Associate AI Platform Engineer at iNextLabs and graduated in CSE from SRM in 2026 with a 9.32 CGPA.'},
+ {k:['project','built','claimlens','proud','best'],q:'What has he built?',a:'His flagship is ClaimLens, an agentic claim review assistant with cited reasons and a human reviewer. At work he built a text-to-SQL assistant, an LLM metadata pipeline and a knowledge assistant on Microsoft Agent Framework with Foundry IQ. Open the Projects section to see each flow.'},
+ {k:['skill','stack','tech','tools','know'],q:'What is his tech stack?',a:'Python, FastAPI, Azure OpenAI, Azure AI Search, LangChain, LangGraph, Microsoft Agent Framework and MCP, with SQL, Pandas, PostgreSQL, MongoDB and Docker.'},
+ {k:['join','hire','role','available','open','notice','relocat','location'],q:'Is he open to new roles?',a:'He\'s open to GenAI Engineer and Forward Deployed Engineer roles in Hyderabad, Bangalore or remote. He builds the systems and also works directly with clients through to go-live. For availability and timelines, the best step is to message him directly using the contact links below.'},
+ {k:['agent','a2a','mcp','protocol','multi'],q:'What does he know about agents?',a:'He builds agent pipelines with LangGraph and Microsoft Agent Framework, writes MCP tools, and has studied A2A and ANP for agent-to-agent communication. Hover the technology nodes in the Projects graph to see where he used each one.'},
+ {k:['contact','email','reach','linkedin','phone','call','resume','cv','github'],q:'How can I contact him?',a:'Email him at harshithkorukonda@gmail.com, call +91 70755 84233, or find him on LinkedIn and GitHub. All the links are in the Contact section, along with his resume.'}
+];
+const add=(c,t)=>{const d=document.createElement('div');d.className='m '+c;d.textContent=t;$('msgs').appendChild(d);$('msgs').scrollTop=$('msgs').scrollHeight;return d;};
+let busy=false;
+const hist=[];let sent=0;
+function scripted(text){
+  const t=text.toLowerCase();
+  const hit=QA.map(x=>({x,s:x.k.filter(k=>t.includes(k)).length})).sort((a,b)=>b.s-a.s)[0];
+  return {ok:!!hit.s,a:hit.s?hit.x.a:'I don\'t have that in Harshith\'s profile, so I won\'t guess. You can ask him directly at harshithkorukonda@gmail.com.'};
+}
+async function live(text){
+  if(location.protocol==='file:'||sent>=10)return null;
+  try{const ctrl=new AbortController();const tm=setTimeout(()=>ctrl.abort(),18000);
+    const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text.slice(0,500),history:hist.slice(-6)}),signal:ctrl.signal});
+    clearTimeout(tm);if(!r.ok)return null;const j=await r.json();return typeof j.answer==='string'&&j.answer.trim()?j.answer.trim():null;
+  }catch(e){return null;}
+}
+async function reply(text){
+  if(busy||!text.trim())return;busy=true;text=text.trim();add('u',text);sent++;
+  const tr=add('t','› searching profile...');
+  let ans=await live(text),how='› answered from profile';
+  if(!ans){const sc=scripted(text);ans=sc.a;how=sc.ok?'› found in profile · answering':'› nothing found · not guessing';}
+  hist.push({role:'user',content:text},{role:'assistant',content:ans});
+  setTimeout(()=>{tr.textContent=how;
+    const d=add('b','');let i=0;
+    const step=()=>{i+=3;d.textContent=ans.slice(0,i);$('msgs').scrollTop=$('msgs').scrollHeight;if(i<ans.length)setTimeout(step,14);else busy=false;};
+    if(reduce){d.textContent=ans;busy=false;}else step();},reduce?0:250);
+}
+$('qs').innerHTML=QA.slice(0,4).map((x,i)=>`<button type="button" data-i="${i}">${esc(x.q)}</button>`).join('');
+$('qs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)reply(QA[+b.dataset.i].q);});
+$('cf').addEventListener('submit',e=>{e.preventDefault();reply($('ci').value);$('ci').value='';});
+add('b','Hi! I\'m Harshith\'s agent. Ask me about his projects, skills, or working together.');
+
+/* ticker */
+const TK=['RAG','Text-to-SQL','LangGraph','Microsoft Agent Framework','MCP','A2A','Azure OpenAI','Azure AI Search','FastAPI','Hybrid search','Evaluation','Foundry IQ'];
+$('tick').innerHTML=[...TK,...TK].map(t=>`<span>${esc(t)}</span>`).join('');
+/* spotlight */
+document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.spot');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px');});
+/* agent card */
+const CARD={name:'Harshith Korukonda',roles:['GenAI Engineer','Forward Deployed Engineer'],skills:['RAG','Text-to-SQL','Multi-agent systems','MCP','A2A'],based_in:'India',open_to:['Hyderabad','Bangalore','Remote'],status:'open_to_roles',email:'harshithkorukonda@gmail.com',github:'Harshith9010'};
+const jv=v=>Array.isArray(v)?'['+v.map(x=>`<span class="js">"${esc(x)}"</span>`).join('<span class="jp">, </span>')+']':`<span class="js">"${esc(v)}"</span>`;
+$('card').innerHTML='<span class="jp">{</span>\n'+Object.entries(CARD).map(([k,v])=>`  <span class="jk">"${k}"</span><span class="jp">: </span>${jv(v)}`).join('<span class="jp">,</span>\n')+'\n<span class="jp">}</span>';
+const HS=['> discovering agent card... <b>found</b>','> reading skills... <b>RAG, agents, text-to-SQL, client delivery</b>','> sending task: "let\'s talk"','> task accepted. <b>choose a channel below</b>'];
+let hsBusy=false;
+$('hs').addEventListener('click',()=>{if(hsBusy)return;hsBusy=true;$('hlog').innerHTML='';$('ctiles').classList.remove('live');
+  HS.forEach((l,i)=>setTimeout(()=>{const q=document.createElement('p');q.innerHTML=l;$('hlog').appendChild(q);if(i===HS.length-1){$('ctiles').classList.add('live');hsBusy=false;}},reduce?0:i*650));});
+}
+
+</script>
+</body>
+</html>
